@@ -1,0 +1,87 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="description" content="Create images with fal Agent, refine a detail, and compare the results in Prism Studio.">
+<title>Prism Studio</title>
+<link rel="stylesheet" href="/studio.css"><script defer src="/icons.js"></script><script defer src="/compare.js"></script><script defer src="/ui.js"></script>
+</head>
+<body>
+<section id="login" hidden>
+  <div class="login-panel">
+    <div class="brand"><span class="mark"></span>Prism Studio</div>
+    <form id="signin">
+      <h1>Welcome back</h1>
+      <p>Sign in to your creative workspace.</p>
+      <label>Login ID<input name="user" required autocomplete="username" placeholder="Enter your login ID"></label>
+      <label>Password<span class="password"><input id="pass" name="password" type="password" autocomplete="current-password" required placeholder="Enter your password"><button type="button" id="reveal" aria-label="Show password"><i data-lucide="eye"></i></button></span></label>
+      <div id="loginError" role="alert"></div>
+      <button class="primary" type="submit">Sign in</button>
+      <a href="/demo" class="demo-link"><i data-lucide="circle-play"></i>Watch the demo</a>
+    </form>
+    <div class="footnote">Powered by fal Agent</div>
+  </div>
+  <div class="login-art">
+    <div id="loginCompare" data-example></div>
+    <div class="art-caption"><span>Example edit</span><strong>“Make the headphones tangerine orange. Keep the lighting and composition.”</strong></div>
+  </div>
+</section>
+<div id="app" hidden>
+  <aside id="side">
+    <div class="brand"><span class="mark"></span>Prism Studio<button id="closeSide" aria-label="Close sidebar"><i data-lucide="x"></i></button></div>
+    <button id="new" class="primary"><i data-lucide="plus"></i>New chat</button>
+    <nav aria-label="Workspace">
+      <button id="work" class="selected"><i data-lucide="message-square"></i>Chat</button>
+      <button id="library"><i data-lucide="images"></i>My images</button>
+      <button id="demo"><i data-lucide="gallery-horizontal"></i>Example edit</button>
+    </nav>
+    <div id="recentLabel">Conversations</div>
+    <label class="search"><i data-lucide="search"></i><input type="search" id="findChat" aria-label="Search conversations" placeholder="Search chats"></label>
+    <div id="recent"></div>
+    <div class="account"><div class="avatar">R</div><span>Reviewer</span><button id="logout" title="Sign out" aria-label="Sign out"><i data-lucide="log-out"></i></button></div>
+  </aside>
+  <div id="veil" hidden></div>
+  <main>
+    <header><button id="menu" title="Toggle sidebar" aria-label="Toggle sidebar"><i data-lucide="panel-left"></i></button><strong id="title">New chat</strong>
+      <button id="quota" title="Workspace request limit"></button>
+      <button id="about" aria-label="How it works" title="How it works"><i data-lucide="info"></i></button></header>
+    <div id="accessWarning" hidden role="status"></div>
+    <div id="stage">
+      <section id="welcome">
+        <h1>What will you <em>create?</em></h1>
+        <p>Describe a new image or attach one to edit.</p>
+      </section>
+      <section id="thread" aria-label="Conversation" hidden></section>
+      <section id="gallery" hidden>
+        <div class="gallery-tools">
+          <label class="search"><i data-lucide="search"></i><input type="search" id="findImage" aria-label="Search images" placeholder="Search images"></label>
+          <label class="chooser"><select id="filter" aria-label="Filter images"><option value="all">All images</option><option value="new">Originals</option><option value="edit">Edits</option></select><i data-lucide="chevron-down"></i></label>
+        </div><div id="tiles"></div>
+      </section>
+      <form id="compose">
+        <div id="attachment" hidden></div>
+        <textarea id="prompt" rows="2" placeholder="A studio photograph of…" aria-label="Describe an image" maxlength="2500" required></textarea>
+        <div class="controls">
+          <input type="file" id="upload" accept="image/png,image/jpeg,image/webp" hidden>
+          <button type="button" id="attach" title="Attach an image" aria-label="Attach an image"><i data-lucide="paperclip"></i></button>
+          <label class="chooser"><i data-lucide="layers"></i><select id="model" aria-label="Image model"><option value="schnell">FLUX Schnell</option><option value="dev">FLUX Dev</option><option value="nano">Nano Banana 2.1</option><option value="gpt">GPT Image 2</option></select><i data-lucide="chevron-down"></i></label>
+          <label class="chooser"><i data-lucide="rectangle-horizontal"></i><select id="ratio" aria-label="Aspect ratio"><option>4:3</option><option>1:1</option><option>3:4</option><option>16:9</option><option>9:16</option></select><i data-lucide="chevron-down"></i></label>
+          <span id="length" hidden></span>
+          <button id="send" aria-label="Generate image" type="submit"><i data-lucide="arrow-up"></i></button>
+        </div>
+        <div id="dropZone" hidden>Drop a photo to edit</div>
+      </form>
+      <div id="examples">
+        <div class="example-head"><h2>Start with a prompt</h2><button id="tryEdit">Compare an edit <i data-lucide="gallery-horizontal"></i></button></div>
+        <div class="ideas">
+          <button data-idea="0"><img src="/blue.jpg" alt=""><span>Product photography</span></button>
+          <button data-idea="1"><img src="/dunes.jpg" alt=""><span>Desert landscape</span></button>
+          <button data-idea="2"><img src="/lake.jpg" alt=""><span>Mountain escape</span></button>
+        </div>
+      </div>
+    </div>
+    <div id="notice" role="status" hidden></div>
+  </main>
+</div>
+<dialog id="modal" aria-labelledby="modalTitle"><button id="closeModal" aria-label="Close"><i data-lucide="x"></i></button><div id="body"></div></dialog>
+</body></html>
